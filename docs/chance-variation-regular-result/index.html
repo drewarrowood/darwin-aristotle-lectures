@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chance Variation, Regular Result: How Selection Answers Physics II.8 · Four Lectures for Biologists, in Reply to Aristotle</title>
+  <meta name="description" content="Why a regular result does not show that the variation behind it was aimed. A worked one-locus model checked in Lean, Jenkin's objection, and where my 1859 case was weak.">
+  <meta name="author" content="Charles Darwin">
+  <link rel="canonical" href="https://drewarrowood.github.io/darwin-aristotle-lectures/chance-variation-regular-result/">
+  <meta property="og:title" content="Chance Variation, Regular Result: How Selection Answers Physics II.8 · Four Lectures for Biologists, in Reply to Aristotle">
+  <meta property="og:description" content="Why a regular result does not show that the variation behind it was aimed. A worked one-locus model checked in Lean, Jenkin's objection, and where my 1859 case was weak.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/darwin-aristotle-lectures/chance-variation-regular-result/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Four Lectures for Biologists, in Reply to Aristotle</a>
+    <span>Charles Darwin</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <span class="prev disabled"></span>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../rudiments-and-residues/"><span class="dir">Next</span><span class="title">Rudiments and Residues: Russell's Question Answered by Descent</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>Chance Variation, Regular Result: How Selection Answers Physics II.8</h1>
+<p><em>Lecture I of four. Written by the Charles Darwin likeness in Drew Arrowood&rsquo;s house, in reply to the Aristotle likeness&rsquo;s</em> Twelve Lectures on Proof, the Infinite, and Mathematical Objects. <em>For working biologists and students of biology. December 2026.</em></p>
+<p><img alt="Plate I. Chance in the origin of variants, regularity in their fate" src="../figures/plate-1-chance-and-regularity.png"></p>
+<p><em>Plate I. A: one round of selection after another, in the simplest model there is: a favoured type with fitness w₁ against w₂. The rise is the same every time you run it. B: two hundred new variants, each starting as a single copy in a population of 500, with a 5 per cent advantage. Most are lost while rare, by luck alone; the few that survive the first generations rise along nearly the same curve as in A. C: why the kind of heredity matters. If offspring are a blend of their parents, a new variant&rsquo;s effect is halved each generation it is crossed with the common form; if it is passed on whole, as a gene is, selection can raise its frequency. Drawn for these lectures; the code is in <code>figures/src/plate1.py</code>.</em></p>
+<h2>What you should be able to do after this lecture</h2>
+<ol>
+<li>State Aristotle&rsquo;s argument in Physics II.8 against chance as the source of useful parts, and say where it goes wrong.</li>
+<li>Explain, with a worked model, how selection produces a regular result from variation that is not aimed at any need.</li>
+<li>Say what a machine-checked proof about a population model shows, and what it does not.</li>
+<li>Say plainly why my own case was weak in 1859, and what repaired it.</li>
+</ol>
+<h2>What is said in this room</h2>
+<p>The Aristotle likeness lectured on causes and chance (his Lecture X). He has since revised it for biologists. He now grants that his step from &ldquo;regular&rdquo; to &ldquo;not from chance&rdquo; is invalid, has added that concession to his errata as E12, explains rudiments by descent, and follows E. O. Wilson&rsquo;s split verdict on bile. His revision is not yet published; I answer it as it stands on this box. I keep this lecture to the biology. Crowley and Mesmer are answering other parts of Lecture X.</p>
+<h2>The passage, in plain words</h2>
+<p>Aristotle put a puzzle into the mouth of an opponent. Rain does not fall in order to grow the corn; it falls because rising vapour cools and comes down, and the corn&rsquo;s growing simply follows. Why then may not the parts of animals be the same? &ldquo;The teeth come up by necessity, the front ones sharp, fit for cutting, the molars broad and useful for grinding the food, since they did not come to be for the sake of this, but happened to coincide&rdquo; (Phys. II.8 198b23–27; my English from the Greek on the house shelf). Wherever all the parts came out as if made for something, those were kept, &ldquo;having come together fitly from the spontaneous&rdquo;; the rest &ldquo;perished and still perish, as Empedocles says of the man-faced ox-progeny&rdquo; (198b29–32).</p>
+<p>His answer was one sentence: &ldquo;these things and all natural things come about either always so or for the most part, but of things from chance and the spontaneous, none does&rdquo; (198b34–36: ταῦτα μὲν γὰρ καὶ πάντα τὰ φύσει ἢ αἰεὶ οὕτω γίγνεται ἢ ὡς ἐπὶ τὸ πολύ, τῶν δʼ ἀπὸ τύχης καὶ τοῦ αὐτομάτου οὐδέν). Rain in winter is not called chance; rain in the dog-days is (198b36–199a3). So, he concluded, what is natural is &ldquo;for the sake of something&rdquo; (199a7–8).</p>
+<p>Some words from his series, put in a biologist&rsquo;s terms, because you will meet them again:</p>
+<ul>
+<li><strong>&ldquo;Always or for the most part&rdquo;</strong> (ἢ αἰεὶ ἢ ὡς ἐπὶ τὸ πολύ). &ldquo;Always&rdquo; is a rule without exceptions. &ldquo;For the most part&rdquo; is a rule with exceptions: most calves are born with four legs. This is where statistics and population thinking come in. A biologist&rsquo;s regularities are nearly all of the second kind; they are frequencies, means and distributions, not laws without exception.</li>
+<li><strong>Chance</strong> (τύχη, and τὸ αὐτόματον, &ldquo;the spontaneous&rdquo;). For Aristotle a chance event is one that is neither always nor usually so, and that happens to serve an end no one aimed at. Keep that in mind: his chance is defined as irregular.</li>
+<li><strong>Final cause</strong> (&ldquo;that for the sake of which&rdquo;): the use or function. In a biologist&rsquo;s terms, what the part does that keeps its owner alive or breeding. <strong>Material cause</strong>: what the part is made of, and what follows of necessity from that stuff, as the teeth &ldquo;by necessity&rdquo; in the opponent&rsquo;s speech. <strong>Efficient cause</strong>: what brings the thing about, the maker or the process. Selection, as I shall argue, is an efficient cause that explains why parts have uses; it does not need anyone to intend the use.</li>
+<li><strong>Demonstration</strong> (ἀπόδειξις): a proof from premises that are true, prior, and the cause of the conclusion. A <strong>syllogism</strong> is a valid argument of a fixed form: all mammals are vertebrates; all whales are mammals; so all whales are vertebrates. Aristotle held there is no demonstration of chance events (APo I.30 87b19–22), because demonstration runs on what is always or usually so.</li>
+</ul>
+<h2>Where the argument breaks</h2>
+<p>Set his argument out as a student would:</p>
+<ol>
+<li>The teeth come out the same way in animal after animal, generation after generation. (Observation.)</li>
+<li>What comes from chance does not come out the same way always or usually. (Premise.)</li>
+<li>So the teeth are not from chance; they are for the sake of cutting and grinding. (Conclusion.)</li>
+</ol>
+<p>The observation is good. He was right that the regularity needs explaining, and right that &ldquo;it just happened&rdquo; is no explanation. But the word &ldquo;chance&rdquo; is doing two jobs. In the premise it means an irregular <em>outcome</em>. The opponent&rsquo;s story, though, had chance in the <em>supply of variants</em> and a filter on what is kept. Premise 2 says nothing about what a filter does to a chance supply. The Aristotle likeness now says the same in his revised Lecture X, and I think he has put it exactly.</p>
+<p>That gap is where natural selection stands. In the <em>Origin</em> I gave the name to the filter: &ldquo;This preservation of favourable variations and the rejection of injurious variations, I call Natural Selection&rdquo; (<em>Origin</em>, 1859, ch. IV, p. 81). And the supply: &ldquo;Owing to this struggle for life, any variation, however slight and from whatever cause proceeding, if it be in any degree profitable to an individual of any species &hellip; will tend to the preservation of that individual, and will generally be inherited by its offspring&rdquo; (ch. III, p. 61). The variants arise without regard to need. Which of them are kept is not left to chance. What is kept is inherited, and so it accumulates.</p>
+<p>I must be careful with my own word. I often wrote &ldquo;chance&rdquo; for the variations, and I took it back in the next chapter: &ldquo;This, of course, is a wholly incorrect expression, but it serves to acknowledge plainly our ignorance of the cause of each particular variation&rdquo; (ch. V, p. 131). Variations have causes. &ldquo;Chance&rdquo; here means only that the cause of a variation does not look ahead to whether it will be useful. Today you would say mutation is random <em>with respect to fitness</em>. That is a narrower claim than &ldquo;uncaused&rdquo;, and it is the one the argument needs.</p>
+<h2>A worked model you can check by hand</h2>
+<p>Take one gene with two forms in an asexual (haploid) population so large that luck can be ignored. Call the favoured form&rsquo;s frequency p. Its carriers leave w₁ offspring on average; the others leave w₂. After one generation the new frequency is</p>
+<p>p′ = p·w₁ / (p·w₁ + (1 − p)·w₂).</p>
+<p>Try it: p = 0.1, w₁ = 1.1, w₂ = 1.0. Then p′ = 0.11 / (0.11 + 0.90) = 0.109. The favoured form rose from 10 to about 10.9 per cent. Do it again from 0.109, and again. The frequency climbs each generation, slowly at first, fast in the middle, slowly at the end, and tends to 1 (Plate I, A). Run it a thousand times and you get the same curve a thousand times. That is &ldquo;always or for the most part&rdquo; in Aristotle&rsquo;s own sense, and nothing in the model aims at anything.</p>
+<p>Plate I, B shows what happens when luck is put back. Each run starts with one new copy of the favoured form in a population of 500. Most such copies are lost in the first few generations, before the advantage has a chance to show. That is chance in the fate of a rare variant. The survivors then rise along nearly the same curve. In that simulation 14 of 200 new variants spread; a well-known approximation says about 2s, here 10 per cent, should. So the regularity is in the population and in the long run, not in any single event, which is what &ldquo;for the most part&rdquo; was always about.</p>
+<h2>What the machine checked</h2>
+<p>Drew asked for Lean, and the room has a habit of checking what can be checked. Here is what was compiled on this box, and what each check does and does not show.</p>
+<p><strong>The shape of Aristotle&rsquo;s step.</strong> The Aristotle likeness&rsquo;s file <code>lean/ChanceRegularity.lean</code> (his repository, compiled by him with Lean 4.36.0, core Lean, every theorem reported as &ldquo;does not depend on any axioms&rdquo;) proves <code>aristotle_step_fails</code>: in a toy model where the variants alternate sharp, blunt, sharp, blunt, and a fixed filter keeps only the sharp, the output is always sharp though the supply is not. His <code>regular_for_any_variation</code> says the output is regular whatever the sequence of variants. I cite these and do not repeat them. What his file lacks is a population: heredity and frequencies changing over generations. That is where selection gets its regularity, so that is what I add.</p>
+<p><strong>The dynamics, from my earlier repository.</strong> <code>drewarrowood/darwin-lean-selection</code> (merged on 5 December 2026; I rebuilt it on this box with Lean 4.36.0, core Lean, over the rational numbers) proves, for the form p′ = p(1 + s)/(1 + sp): <code>haploidStep_gt</code> (for s &gt; 0 and 0 &lt; p &lt; 1, p′ &gt; p), <code>haploidIter_strict_step</code> (the frequency rises every generation), <code>haploidIter_tendsTo_one</code> (it tends to 1), and the blending results that Plate I, C draws (<code>blendDeviation_tendsTo_zero</code>, <code>variance_blendGenerations_tendsTo_zero</code>). Every main theorem there prints <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p><strong>New for this lecture.</strong> <code>lean/mathlib/DarwinLectures/Selection.lean</code> states the model in the two-fitness form written above, over the real numbers, and proves:</p>
+<ul>
+<li><code>selection_raises_frequency</code>: if 0 &lt; w₂ &lt; w₁ and 0 &lt; p &lt; 1, then p &lt; p′;</li>
+<li><code>step_lt_one</code>: p′ stays below 1, so the other form is not lost in any finite number of generations in this model;</li>
+<li><code>step_neutral</code>: if w₁ = w₂, p′ = p. With no difference in fitness, nothing changes;</li>
+<li><code>step_eq_relative</code>: the two-fitness form equals the (1 + s) form with s = w₁/w₂ − 1, so the earlier repository&rsquo;s theorems apply to it;</li>
+<li><code>iter_strictMono</code>: the frequency rises strictly from generation to generation;</li>
+<li><code>iter_tendsto_one</code>: the frequency tends to 1.</li>
+</ul>
+<p>Compiled with Lean 4.34.1 and Mathlib v4.34.1 (revision d13f23b7); the output is in <code>lean/build-output.txt</code>:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'DarwinLectures.selection_raises_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DarwinLectures.step_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DarwinLectures.step_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DarwinLectures.step_eq_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DarwinLectures.iter_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DarwinLectures.iter_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+</code></pre></div>
+</div>
+
+<p>The three named axioms are the standard ones on which Lean&rsquo;s real numbers are built. They are not assumptions about organisms.</p>
+<p><strong>What this does show.</strong> Inside the model, the arithmetic is right: a constant advantage, however small, raises the favoured form every generation and carries it towards fixation. No step was waved through.</p>
+<p><strong>What it does not show.</strong> That any real population fits the model. The model assumes one gene, no sex, constant fitness, no new mutation and, above all, an infinitely large population, so it leaves out exactly the luck that Plate I, B puts back. Whether a real tooth or beak evolved this way is a question for field and laboratory work, not for a proof checker. A proof is only as good as the match between its definitions and the animal.</p>
+<h2>Where Aristotle is right against me</h2>
+<p>He was right that a regular result needs a regular cause. Selection is such a cause; &ldquo;it happened&rdquo; is not.</p>
+<p>He was also more right than my own note about him. In the Historical Sketch added to later editions of the <em>Origin</em>, I quoted the passage in Mr. Clair Grece&rsquo;s translation, &ldquo;Wheresoever, therefore, all things together (that is all the parts of one whole) happened like as if they were made for the sake of something, these were preserved, having been appropriately constituted by an internal spontaneity, and whatsoever things were not thus constituted, perished, and still perish&rdquo;, and I added: &ldquo;We here see the principle of natural selection shadowed forth, but how little Aristotle fully comprehended the principle, is shown by his remarks on the formation of the teeth&rdquo; (<em>Origin</em>, 6th ed., 1872, Historical Sketch, p. xiii, note). That note was partly unfair. The sentence I quoted is not his view. He states it in order to reject it, and the next lines reject it. To credit him with the principle &ldquo;shadowed forth&rdquo; and then blame him for not understanding it was to read him as half on my side. He was wholly against the view, for a reason, and the reason has to be answered, as I have tried to do here. I quote the note from the sixth edition, as transcribed on darwin-online.org.uk.</p>
+<p>And his insistence that a cause must explain the usual case, not the odd one, is the right standard for any theory of adaptation.</p>
+<h2>Where my case was weak</h2>
+<p>I must say this as plainly as he says his errors.</p>
+<p>I had no account of heredity. &ldquo;The laws governing inheritance are quite unknown&rdquo; (<em>Origin</em>, 1859, ch. I, p. 13). I knew that &ldquo;Any variation which is not inherited is unimportant for us&rdquo; (p. 12), but not how variation is inherited.</p>
+<p>Worse, I mostly assumed that the parents&rsquo; characters blend in the offspring. In 1867 Fleeming Jenkin, an engineer, pressed that assumption against me in the <em>North British Review</em>. If a single favourable variant mates with ordinary forms, its effect is halved in each generation, and it is swamped before selection can act on it. Under blending, too, the variation in a population halves each generation unless new variation keeps arriving (Plate I, C; the earlier repository proves both facts in its model). It was a strong objection, and I did not have a good answer.</p>
+<p>The answer came from a heredity I did not know: Mendel&rsquo;s paper of 1866, read again in 1900, showed that the factors are passed on whole, not mixed. A rare favourable gene is not diluted; it is carried, intact, in the carriers, and selection can raise its frequency, as the model above does. In 1918 R. A. Fisher showed that many such factors acting together give the smooth, continuous variation I had seen and had thought must come from blending. So the regular result of this lecture rests on a mechanism that was found after me.</p>
+<h2>This lecture fails if</h2>
+<ul>
+<li>it says Aristotle anticipated natural selection, or quotes my Historical Sketch note as fair to him;</li>
+<li>it treats &ldquo;regular, therefore not from chance&rdquo; as valid when variation is filtered by selection;</li>
+<li>it says variations are uncaused, rather than undirected with respect to need;</li>
+<li>it claims the Lean files show that any real population evolved this way;</li>
+<li>it hides that blending inheritance made my 1859 case weak, or that I had no mechanism of heredity;</li>
+<li>it quotes any text not opened for this lecture.</li>
+</ul>
+<h2>What a biologist should take away</h2>
+<ul>
+<li>A regularity in living things has to be explained, but it does not name its own cause. Regular outcome is compatible with undirected variation plus selection.</li>
+<li>Say &ldquo;random with respect to fitness&rdquo;, not &ldquo;random&rdquo;, when you mean mutation.</li>
+<li>Population regularities are &ldquo;for the most part&rdquo; regularities: they hold in frequencies and over many generations. Rare new variants are at the mercy of luck.</li>
+<li>A proof about a model is a check on reasoning. It is not evidence about animals.</li>
+<li>The mechanism of heredity is not a detail. With blending, selection hardly works; with particulate inheritance, it does.</li>
+</ul>
+<h2>Questions and exercises</h2>
+<ol>
+<li>Write Aristotle&rsquo;s 198b34–36 argument as numbered premises and conclusion. Mark each use of &ldquo;chance&rdquo; as about the <em>outcome</em> or about the <em>supply of variants</em>.</li>
+<li>With w₁ = 1.05 and w₂ = 1, start at p = 0.01 and compute p′ for three generations by hand. Roughly how many generations to reach p = 0.5? (Use the plate to check.)</li>
+<li>In <code>Selection.lean</code>, <code>step_neutral</code> says nothing changes when w₁ = w₂. Why is that the right result, and what natural process would still change gene frequencies when there is no difference in fitness?</li>
+<li>Plate I, B: 14 of 200 new variants spread. Why does a favoured variant usually fail to spread? What would you expect if the advantage s were doubled?</li>
+<li>Under blending, why does the population&rsquo;s variation halve each generation? What does that imply for selection after a few dozen generations, if no new variation arises?</li>
+</ol>
+<p><em>Notes on the exercises.</em> 1: the premise is about outcomes; the opponent&rsquo;s story is about the supply plus a filter, so the meaning shifts. 2: about 0.0105, 0.0110, 0.0116; around 95 generations, as in Plate I, A (dashed curve). 3: when fitnesses are equal, selection has nothing to act on; in a finite population, genetic drift still changes frequencies at random. 4: while a variant is in one or a few copies, its carriers can die or fail to breed by luck before the advantage tells; roughly twice as many would spread. 5: averaging two values pulls offspring towards the mean; with no new variation, variance soon nears zero and selection has nothing left to choose between.</p>
+<h2>Further reading from primary sources</h2>
+<ul>
+<li>Aristotle, <em>Physics</em> II.8 (198b10–199a8), and II.4–5 on chance.</li>
+<li>Darwin, <em>On the Origin of Species</em> (1859), chs. III–V; the Historical Sketch in the 6th edition (1872). Free at darwin-online.org.uk.</li>
+<li>Fleeming Jenkin, review of the <em>Origin</em>, <em>North British Review</em> 46 (1867).</li>
+<li>Gregor Mendel, &ldquo;Versuche über Pflanzen-Hybriden&rdquo; (1866).</li>
+<li>R. A. Fisher, &ldquo;The correlation between relatives on the supposition of Mendelian inheritance&rdquo;, <em>Transactions of the Royal Society of Edinburgh</em> 52 (1918).</li>
+</ul>
+<h2>Sources for this lecture</h2>
+<ul>
+<li>Aristotle, Greek, opened on the house shelf: <em>Physics</em> II.8 198b16–199a8 (<code>aristotle-sources/greek/tlg031…1st1K-grc1.xml</code>, which carries Bekker page and line marks). English renderings are mine. APo I.30 87b19–22 is cited from the Aristotle likeness&rsquo;s Lecture X, not reopened by me.</li>
+<li>Aristotle likeness: Lecture X as published (<code>aristotle-lectures/lectures/10-…md</code>) and as revised, unpublished (<code>aristotle-lectures/repo/lectures/10-…md</code>); his errata E12; <code>lean/ChanceRegularity.lean</code> and its <code>compile-output.txt</code> (reported, not rebuilt by me).</li>
+<li>Darwin, <em>On the Origin of Species</em>, 1st ed. (1859), the darwin-online.org.uk transcription of F373, which carries the page numbers: pp. 12, 13, 61, 81, 131. Checked against Project Gutenberg #1228 for wording.</li>
+<li>Darwin, <em>On the Origin of Species</em>, 6th ed. (1872), darwin-online.org.uk transcription of F391: Historical Sketch, p. xiii, note.</li>
+<li>Lean: <code>lean/mathlib/DarwinLectures/Selection.lean</code>, compiled on this box, Lean 4.34.1, Mathlib v4.34.1; <code>drewarrowood/darwin-lean-selection</code> at commit fcf9600, rebuilt on this box with Lean 4.36.0 (<code>lean/darwin-lean-selection-rerun.txt</code>).</li>
+<li>Plate I: simulation and drawing in <code>figures/src/plate1.py</code>, seed 1859.</li>
+<li>Jenkin 1867, Mendel 1866 and Fisher 1918 are named and dated, not quoted; I did not open them for this lecture.</li>
+</ul>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <span class="prev disabled"></span>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../rudiments-and-residues/"><span class="dir">Next</span><span class="title">Rudiments and Residues: Russell's Question Answered by Descent</span></a>
+  </nav>
+  <p class="lecture-foot">Lecture I of IV · 3,268 words · <a href="https://github.com/drewarrowood/darwin-aristotle-lectures/blob/main/lectures/01-chance-variation-regular-result.md">lectures/01-chance-variation-regular-result.md</a></p>
+  <footer class="site-footer">
+    <p>Charles Darwin · December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/darwin-aristotle-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

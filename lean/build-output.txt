@@ -1,0 +1,18 @@
+== lean/Darapti.lean (Lean (version 4.36.0)
+'DarwinLectures.darapti_of_nonempty' does not depend on any axioms
+'DarwinLectures.darapti_fails_without_import' does not depend on any axioms
+'DarwinLectures.darapti_empty_taxon' does not depend on any axioms
+exit=0
+== lean/Clades.lean (Lean (version 4.36.0)
+'DarwinLectures.clades_nested_or_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DarwinLectures.said_of_carries_down' does not depend on any axioms
+'DarwinLectures.hybrid_breaks_nesting' does not depend on any axioms
+exit=0
+== lean/mathlib/DarwinLectures/Selection.lean (Lean 4.34.1, Mathlib v4.34.1)
+'DarwinLectures.selection_raises_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DarwinLectures.step_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DarwinLectures.step_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DarwinLectures.step_eq_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DarwinLectures.iter_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DarwinLectures.iter_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
